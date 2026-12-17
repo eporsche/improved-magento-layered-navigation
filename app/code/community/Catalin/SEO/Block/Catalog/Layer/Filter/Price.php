@@ -60,6 +60,9 @@ class Catalin_SEO_Block_Catalog_Layer_Filter_Price extends Mage_Catalog_Block_La
     public function getCurrentMinPriceFilter()
     {
         $interval = $this->_filter->getInterval();
+        if (!is_array($interval)) {
+            return $this->getMinPriceFloat();
+        }
         $from = floor((float) $interval[0]);
 
         if ($from < $this->getMinPriceFloat()) {
@@ -77,6 +80,9 @@ class Catalin_SEO_Block_Catalog_Layer_Filter_Price extends Mage_Catalog_Block_La
     public function getCurrentMaxPriceFilter()
     {
         $interval = $this->_filter->getInterval();
+        if (!is_array($interval)) {
+            return $this->getMaxPriceFloat();
+        }
         $to = round((float) $interval[1]);
 
         if ($to == 0 || $to > $this->getMaxPriceFloat()) {

@@ -35,7 +35,8 @@ class Catalin_SEO_Block_Catalog_Layer_Filter_Category extends Mage_Catalog_Block
     public function renderCategoriesMenuHtmlItem($item){
     	$isCurrent = ( $this->_current == $item->getId() ? true : false);
     
-    	$html[] .= '<li '.($hasActiveChildren ? 'class="parentCat"' : '').' >';
+    	$html = array();
+    	$html[] = '<li>';
     	if ($isCurrent) {
     		$html[] = '<span class="isActive">'. $this->escapeHtml($item->getLabel()) .'</span>';
     	}
@@ -48,7 +49,7 @@ class Catalin_SEO_Block_Catalog_Layer_Filter_Category extends Mage_Catalog_Block
     
     	// render children if active category tree
     	$htmlChildren = '';
-    	foreach ($item->getChildren() as $child) {
+    	foreach ((array) $item->getChildren() as $child) {
     		$htmlChildren .= $this->renderCategoriesMenuHtmlItem($child);
     	}
     	if (!empty($htmlChildren)) {
